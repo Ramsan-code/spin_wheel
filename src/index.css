@@ -1,20 +1,48 @@
 @import 'tailwindcss';
-
-:root {
-  font-family: 'Plus Jakarta Sans', Inter, Arial, sans-serif;
-  color: #f8fafc;
-  background: #052e16;
-  font-synthesis: none;
-  text-rendering: optimizeLegibility;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-  font-optical-sizing: auto;
-  font-weight: 400;
+@font-face {
+  font-family: Inter;
+  src: url('@fontsource-variable/inter/files/inter-latin-wght-normal.woff2');
+  font-weight: 100 900;
+  font-display: swap;
 }
-
-* { box-sizing: border-box; }
-html { min-width: 320px; min-height: 100%; background: #052e16; }
-body { min-width: 320px; min-height: 100vh; margin: 0; }
-button { font: inherit; }
-#root { min-height: 100vh; }
-::selection { color: #052e16; background: #f5d78e; }
+@font-face {
+  font-family: 'Plus Jakarta Sans';
+  src: url('@fontsource-variable/plus-jakarta-sans/files/plus-jakarta-sans-latin-wght-normal.woff2');
+  font-weight: 200 800;
+  font-display: swap;
+}
+:root {
+  --blue: #0265ff;
+  --orange: #ff6b18;
+  --cyan: #00d2ff;
+  --navy: #0b0f19;
+  --gold: #f5d78e;
+  --snow: #f8fafc;
+  font-family: Inter, sans-serif;
+  background: var(--navy);
+  color: var(--snow);
+  -webkit-font-smoothing: antialiased;
+  color-scheme: dark;
+}
+h1,
+h2,
+h3,
+.brand,
+.admin-brand {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  line-height: 1.13;
+}
+button:not(:disabled),
+summary {
+  cursor: pointer;
+}
+:focus-visible {
+  outline: 3px solid var(--cyan);
+  outline-offset: 3px;
+}
+::selection {
+  background: var(--gold);
+  color: var(--navy);
+}
