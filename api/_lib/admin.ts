@@ -1,8 +1,8 @@
 import { createHmac, randomUUID, timingSafeEqual } from 'node:crypto'
-import type { VercelRequest, VercelResponse } from './vercel'
+import type { VercelRequest, VercelResponse } from './vercel.js'
 import type { Db } from 'mongodb'
 import bcrypt from 'bcryptjs'
-import { checkRateLimit, onlySameOrigin, rateLimitKey, sendError } from './http'
+import { checkRateLimit, onlySameOrigin, rateLimitKey, sendError } from './http.js'
 
 const COOKIE = 'xmas_admin'
 const SESSION_MS = 12 * 60 * 60 * 1000

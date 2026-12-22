@@ -1,7 +1,7 @@
-import type { VercelRequest, VercelResponse } from '../_lib/vercel'
-import { database } from '../_lib/db'
-import { methodNotAllowed, secureHeaders, sendData, sendError } from '../_lib/http'
-import { contestId, participantIdFromRequest } from '../_lib/participant'
+import type { VercelRequest, VercelResponse } from '../_lib/vercel.js'
+import { database } from '../_lib/db.js'
+import { methodNotAllowed, secureHeaders, sendData, sendError } from '../_lib/http.js'
+import { contestId, participantIdFromRequest } from '../_lib/participant.js'
 
 type Spin = { outcome: 'win' | 'lose'; prizeId?: string; prizeName?: string; winningCode?: string; createdAt: Date }
 

@@ -1,7 +1,7 @@
-import type { VercelRequest, VercelResponse } from '../_lib/vercel'
-import { database } from '../_lib/db'
-import { logoutAdmin, protectMutation } from '../_lib/admin'
-import { methodNotAllowed, secureHeaders, sendData, sendError } from '../_lib/http'
+import type { VercelRequest, VercelResponse } from '../_lib/vercel.js'
+import { database } from '../_lib/db.js'
+import { logoutAdmin, protectMutation } from '../_lib/admin.js'
+import { methodNotAllowed, secureHeaders, sendData, sendError } from '../_lib/http.js'
 export default async function handler(req: VercelRequest, res: VercelResponse): Promise<void> {
   secureHeaders(res)
   if (req.method !== 'POST') return methodNotAllowed(res, 'POST')

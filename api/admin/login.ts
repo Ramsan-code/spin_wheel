@@ -1,8 +1,8 @@
-import type { VercelRequest, VercelResponse } from '../_lib/vercel'
+import type { VercelRequest, VercelResponse } from '../_lib/vercel.js'
 import { z } from 'zod'
-import { database } from '../_lib/db'
-import { adminLoginLimit, loginAdmin } from '../_lib/admin'
-import { methodNotAllowed, onlySameOrigin, secureHeaders, sendData, sendError } from '../_lib/http'
+import { database } from '../_lib/db.js'
+import { adminLoginLimit, loginAdmin } from '../_lib/admin.js'
+import { methodNotAllowed, onlySameOrigin, secureHeaders, sendData, sendError } from '../_lib/http.js'
 
 const input = z.object({ username: z.string().trim().min(1).max(80), password: z.string().min(1).max(256) }).strict()
 export default async function handler(req: VercelRequest, res: VercelResponse): Promise<void> {

@@ -1,9 +1,9 @@
-import type { VercelRequest, VercelResponse } from '../_lib/vercel'
-import { database } from '../_lib/db'
-import { audit } from '../_lib/admin'
-import { requireAdmin } from '../_lib/admin'
-import { methodNotAllowed, secureHeaders, sendError } from '../_lib/http'
-import { contestId } from '../_lib/participant'
+import type { VercelRequest, VercelResponse } from '../../_lib/vercel.js'
+import { database } from '../../_lib/db.js'
+import { audit } from '../../_lib/admin.js'
+import { requireAdmin } from '../../_lib/admin.js'
+import { methodNotAllowed, secureHeaders, sendError } from '../../_lib/http.js'
+import { contestId } from '../../_lib/participant.js'
 function csv(value: unknown): string {
   const raw = value instanceof Date ? value.toISOString() : String(value ?? '')
   const safe = /^[\t\r ]*[=+\-@]/.test(raw) ? `'${raw}` : raw

@@ -1,5 +1,5 @@
 import { createHmac } from 'node:crypto'
-import type { VercelRequest, VercelResponse } from './vercel'
+import type { VercelRequest, VercelResponse } from './vercel.js'
 
 export function methodNotAllowed(res: VercelResponse, allow: string): void {
   res.setHeader('Allow', allow)
@@ -52,7 +52,7 @@ export function rateLimitKey(req: VercelRequest): string {
   return createHmac('sha256', secret).update(ip.slice(0, 80)).digest('base64url')
 }
 
-export async function checkRateLimit(db: Awaited<ReturnType<typeof import('./db').database>>, key: string, limit: number, windowMs: number): Promise<boolean> {
+export async function checkRateLimit(db: Awaited<ReturnType<typeof import('./db.js').database>>, key: string, limit: number, windowMs: number): Promise<boolean> {
   const now = new Date()
   const windowStart = new Date(Math.floor(now.getTime() / windowMs) * windowMs)
   const id = `${key}:${windowStart.toISOString()}`

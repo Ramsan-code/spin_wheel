@@ -4,7 +4,7 @@ A mobile-first Christmas giveaway app for a small WhatsApp audience. React/Vite/
 
 ## Requirements
 
-- Node.js 20.19+ (Vite 8) and npm
+- Node.js 24.x (run `nvm use`) and npm
 - MongoDB Atlas replica set or another replica-set deployment (spin allocation requires transactions)
 - Vercel CLI only for local serverless-function development
 

@@ -1,9 +1,9 @@
-import type { VercelRequest, VercelResponse } from '../../_lib/vercel'
+import type { VercelRequest, VercelResponse } from '../../_lib/vercel.js'
 import { z } from 'zod'
-import { database } from '../../_lib/db'
-import { audit, protectMutation, requireAdmin } from '../../_lib/admin'
-import { methodNotAllowed, secureHeaders, sendData, sendError } from '../../_lib/http'
-import { contestId } from '../../_lib/participant'
+import { database } from '../../_lib/db.js'
+import { audit, protectMutation, requireAdmin } from '../../_lib/admin.js'
+import { methodNotAllowed, secureHeaders, sendData, sendError } from '../../_lib/http.js'
+import { contestId } from '../../_lib/participant.js'
 const input = z.object({ code: z.string().trim().regex(/^XMAS-[A-HJ-NP-Z2-9]{6}$/i) }).strict()
 export default async function handler(req: VercelRequest, res: VercelResponse): Promise<void> {
   secureHeaders(res)

@@ -27,11 +27,12 @@ try {
     { contestId: contestKey, prizeId: 'reload-159', name: 'LKR 159 Data Reload', type: 'reload', value: 159, quantity: 2, allocated: 0, selectionWeight: 1, enabled: true },
   ])
   const sessions = await Promise.all(Array.from({ length: 100 }, async () => {
-    const response = await fetch(`${base}/api/participant/session`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: '{}' })
+    const response = await fetch(`${base}/api/participant/session`, { method: 'POST', headers: { Origin: base, 'Content-Type': 'application/json' }, body: '{}' })
     assert.equal(response.status, 200, 'all 100 participant sessions should be issued')
     return cookieFrom(response)
   }))
   const duplicateAttempts = await Promise.all([0, 1].map(() => fetch(`${base}/api/spin`, { method: 'POST', headers: { Cookie: sessions[0], Origin: base, 'Content-Type': 'application/json' }, body: '{}' })))
+  for (const response of duplicateAttempts) assert.equal(response.status, 200)
   const duplicateBodies = await Promise.all(duplicateAttempts.map((response) => response.json()))
   assert.deepEqual(duplicateBodies[0].data, duplicateBodies[1].data, 'duplicate requests for the same participant must return one committed result')
   const results = await Promise.all(sessions.slice(1).map(async (cookie) => {
@@ -41,7 +42,14 @@ try {
   }))
   const spins = await db.collection('spins').find({ contestId: contestKey }).toArray()
   const prizes = await db.collection('prizes').find({ contestId: contestKey }).toArray()
-  assert.ok(spins.length <= 6, 'allocated winners cannot exceed configured prize inventory')
+  const claims = await db.collection('claims').find({ contestId: contestKey }).toArray()
+  assert.equal(spins.length, 6, 'all six prizes should have a committed winning spin')
+  assert.equal(new Set(spins.map((spin) => spin.participantId)).size, spins.length)
+  assert.equal(claims.length, spins.length)
+  for (const spin of spins) {
+    const claim = claims.find((item) => spin._id.equals(item.spinId))
+    assert.ok(claim && spin.winningCode && claim.winningCode === spin.winningCode, 'each win needs a matching claim')
+  }
   assert.equal(new Set(spins.filter((spin) => spin.winningCode).map((spin) => spin.winningCode)).size, spins.filter((spin) => spin.winningCode).length, 'winning codes must be unique')
   for (const prize of prizes) assert.ok(prize.allocated >= 0 && prize.allocated <= prize.quantity, `${prize.prizeId} quantity must never be exceeded`)
   assert.equal(prizes.find((prize) => prize.prizeId === 'chatgpt-business')?.allocated, 1, 'enabled ChatGPT access is allocated exactly once when available')
@@ -49,7 +57,10 @@ try {
   assert.equal(prizes.find((prize) => prize.prizeId === 'reload-159')?.allocated, 2, 'data reload quantity limit')
   const budget = prizes.filter((prize) => prize.type === 'reload').reduce((total, prize) => total + prize.value * prize.allocated, 0)
   assert.ok(budget <= 618, 'reload value cannot exceed LKR 618')
-  assert.equal((await db.collection('contest_settings').findOne({ _id: contestKey }))?.status, 'closed', 'contest should close after exhaustion')
+  const contest = await db.collection('contest_settings').findOne({ _id: contestKey })
+  assert.equal(contest?.spinCount, spins.length)
+  assert.equal(contest.status, 'closed', 'contest should close after exhaustion')
+  assert.equal(contest.closureReason, 'prizes_exhausted')
   console.log(`PASS: 100 participant sessions; ${spins.length} unique committed spins; inventory, unique codes, LKR 618 budget, idempotency and automatic closure verified.`)
   void results
 } finally {

@@ -1,7 +1,7 @@
-import type { VercelRequest, VercelResponse } from '../_lib/vercel'
-import { database } from '../_lib/db'
-import { checkRateLimit, methodNotAllowed, onlySameOrigin, rateLimitKey, secureHeaders, sendData, sendError } from '../_lib/http'
-import { createParticipantId, participantIdFromRequest, registerParticipant, setParticipantCookie } from '../_lib/participant'
+import type { VercelRequest, VercelResponse } from '../_lib/vercel.js'
+import { database } from '../_lib/db.js'
+import { checkRateLimit, methodNotAllowed, onlySameOrigin, rateLimitKey, secureHeaders, sendData, sendError } from '../_lib/http.js'
+import { createParticipantId, participantIdFromRequest, registerParticipant, setParticipantCookie } from '../_lib/participant.js'
 
 export default async function handler(req: VercelRequest, res: VercelResponse): Promise<void> {
   secureHeaders(res)

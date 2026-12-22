@@ -1,7 +1,7 @@
-import type { VercelRequest, VercelResponse } from '../_lib/vercel'
-import { database } from '../_lib/db'
-import { contestId } from '../_lib/participant'
-import { checkRateLimit, methodNotAllowed, rateLimitKey, secureHeaders, sendData, sendError } from '../_lib/http'
+import type { VercelRequest, VercelResponse } from '../_lib/vercel.js'
+import { database } from '../_lib/db.js'
+import { contestId } from '../_lib/participant.js'
+import { checkRateLimit, methodNotAllowed, rateLimitKey, secureHeaders, sendData, sendError } from '../_lib/http.js'
 
 type Contest = { _id: string; name: string; status: string; message: string; startDate?: Date | null; endDate?: Date | null; closureReason?: string | null; whatsappClaimNumber?: string | null }
 type Prize = { contestId: string; prizeId: string; name: string; quantity: number; allocated: number; enabled: boolean; value?: number; promotionalAuthorized?: boolean }

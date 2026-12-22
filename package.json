@@ -10,7 +10,7 @@
     "preview": "vite preview",
     "db:init": "node scripts/init-db.mjs",
     "admin:init": "node scripts/create-admin.mjs",
-    "test": "vitest run",
+    "test": "vitest run --exclude tests/e2e/",
     "test:unit": "vitest run tests/random.test.ts",
     "test:e2e": "playwright test",
     "test:stress": "node scripts/stress-test.mjs"
@@ -31,7 +31,7 @@
     "@playwright/test": "^1.66.1",
     "@tailwindcss/vite": "^4.3.5",
     "@types/canvas-confetti": "^1.9.0",
-    "@types/node": "^26.6.12",
+    "@types/node": "^24.13.3",
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^6.3.1",
@@ -44,5 +44,8 @@
     "typescript-eslint": "^8.76.0",
     "vite": "^8.4.5",
     "vitest": "^5.1.2"
+  },
+  "engines": {
+    "node": "24.x"
   }
 }

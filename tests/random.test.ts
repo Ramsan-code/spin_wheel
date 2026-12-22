@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { eligiblePrizes, makeWinningCode, selectPrize, type WeightedPrize } from '../api/_lib/random'
+import { eligiblePrizes, makeWinningCode, selectPrize, type WeightedPrize } from '../api/_lib/random.js'
 
 const defaults: WeightedPrize[] = [
   { prizeId: 'chatgpt-business', name: 'ChatGPT Business Access', quantity: 1, allocated: 0, selectionWeight: 1, enabled: false, promotionalAuthorized: false },

@@ -1,11 +1,11 @@
 import { randomInt, randomUUID } from 'node:crypto'
 import { ObjectId } from 'mongodb'
-import type { VercelRequest, VercelResponse } from './_lib/vercel'
+import type { VercelRequest, VercelResponse } from './_lib/vercel.js'
 import { MongoServerError, type ClientSession } from 'mongodb'
-import { database, ensureIndexes } from './_lib/db'
-import { checkRateLimit, methodNotAllowed, onlySameOrigin, rateLimitKey, secureHeaders, sendData, sendError } from './_lib/http'
-import { contestId, participantIdFromRequest } from './_lib/participant'
-import { eligiblePrizes, makeWinningCode, selectPrize } from './_lib/random'
+import { database, ensureIndexes } from './_lib/db.js'
+import { checkRateLimit, methodNotAllowed, onlySameOrigin, rateLimitKey, secureHeaders, sendData, sendError } from './_lib/http.js'
+import { contestId, participantIdFromRequest } from './_lib/participant.js'
+import { eligiblePrizes, makeWinningCode, selectPrize } from './_lib/random.js'
 
 type Contest = { _id: string; name: string; status: string; winningProbability: number; maxSpins?: number | null; startDate?: Date | null; endDate?: Date | null; closureReason?: string | null; reloadBudgetCap?: number }
 type Prize = { _id?: unknown; contestId: string; prizeId: string; name: string; quantity: number; allocated: number; enabled: boolean; selectionWeight: number; value?: number; promotionalAuthorized?: boolean }

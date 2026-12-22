@@ -1,8 +1,8 @@
-import type { VercelRequest, VercelResponse } from '../_lib/vercel'
-import { database } from '../_lib/db'
-import { requireAdmin } from '../_lib/admin'
-import { methodNotAllowed, secureHeaders, sendData, sendError } from '../_lib/http'
-import { contestId } from '../_lib/participant'
+import type { VercelRequest, VercelResponse } from '../_lib/vercel.js'
+import { database } from '../_lib/db.js'
+import { requireAdmin } from '../_lib/admin.js'
+import { methodNotAllowed, secureHeaders, sendData, sendError } from '../_lib/http.js'
+import { contestId } from '../_lib/participant.js'
 export default async function handler(req: VercelRequest, res: VercelResponse): Promise<void> {
   secureHeaders(res)
   if (req.method !== 'GET') return methodNotAllowed(res, 'GET')

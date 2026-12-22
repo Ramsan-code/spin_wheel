@@ -1,9 +1,9 @@
-import type { VercelRequest, VercelResponse } from '../../_lib/vercel'
+import type { VercelRequest, VercelResponse } from '../../_lib/vercel.js'
 import { z } from 'zod'
-import { database } from '../../_lib/db'
-import { audit, protectMutation, requireAdmin } from '../../_lib/admin'
-import { methodNotAllowed, secureHeaders, sendData, sendError } from '../../_lib/http'
-import { contestId } from '../../_lib/participant'
+import { database } from '../../_lib/db.js'
+import { audit, protectMutation, requireAdmin } from '../../_lib/admin.js'
+import { methodNotAllowed, secureHeaders, sendData, sendError } from '../../_lib/http.js'
+import { contestId } from '../../_lib/participant.js'
 
 const input = z.object({
   name: z.string().trim().min(2).max(100).optional(),

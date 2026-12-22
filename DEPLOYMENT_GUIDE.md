@@ -2,15 +2,15 @@
 
 ## Safe local validation
 
-1. Use a MongoDB replica-set test database named with `local`, `dev` or `test`; set the variables in `.env.example` in `.env`.
-2. Install dependencies, run `npm run db:init`, then `npm run admin:init`. Seed scripts preserve existing records and refuse production-like database names. The contest remains draft.
+1. Run `nvm use` and `npm ci` with Node.js 24.x. Use a MongoDB replica-set test database named with `local`, `dev` or `test`; set the variables in `.env.example` in `.env`.
+2. Run `npm run db:init`, then `npm run admin:init`. Seed scripts preserve existing records and refuse production-like database names. The contest remains draft.
 3. Run `npm run build`, `npm run lint`, `npm run test:unit`, and `npm run test:e2e`. Install Playwright's Chromium first. For serverless API requests use Vercel CLI `vercel dev`; Vite alone serves no API routes.
 4. Run concurrency tests only against a separate isolated replica-set database. Set the same `CONTEST_ID` and `TEST_CONTEST_ID`, `MONGODB_TEST_URI`, `MONGODB_TEST_DB_NAME`, and localhost `TEST_BASE_URL`. Verify cleanup.
 
 ## Vercel setup
 
 1. Create a Vercel project connected to this repository; keep production deployment protected/preview until owner sign-off.
-2. Configure build command `npm run build`, output directory `dist`, framework Vite. Serverless TypeScript functions are discovered under `api/`.
+2. Configure build command `npm run build`, output directory `dist`, framework Vite. Vercel discovers 12 functions under `api/`. The dashboard, winners and export endpoints share `api/admin/[report].ts`. Keep helpers in underscore-prefixed directories. The `api/tsconfig.json` entry inherits the NodeNext settings checked by `npm run build`.
 3. Create an Atlas database user with only required database access, TLS, backups and network restrictions for the serverless deployment. Atlas transactions require a replica set.
 4. Add required variables to Vercel Environment Variables with separate Development, Preview and Production scopes:
    - `MONGODB_URI`

@@ -1,5 +1,5 @@
 import { createHmac, randomUUID, timingSafeEqual } from 'node:crypto'
-import type { VercelRequest, VercelResponse } from './vercel'
+import type { VercelRequest, VercelResponse } from './vercel.js'
 import type { Db } from 'mongodb'
 
 const COOKIE_NAME = 'xmas_participant'
