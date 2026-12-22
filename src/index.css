@@ -1,0 +1,20 @@
+@import 'tailwindcss';
+
+:root {
+  font-family: 'Plus Jakarta Sans', Inter, Arial, sans-serif;
+  color: #f8fafc;
+  background: #052e16;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-optical-sizing: auto;
+  font-weight: 400;
+}
+
+* { box-sizing: border-box; }
+html { min-width: 320px; min-height: 100%; background: #052e16; }
+body { min-width: 320px; min-height: 100vh; margin: 0; }
+button { font: inherit; }
+#root { min-height: 100vh; }
+::selection { color: #052e16; background: #f5d78e; }
